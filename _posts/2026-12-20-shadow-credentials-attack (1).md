@@ -74,3 +74,23 @@ The output above shows exactly that: Certipy generates the certificate, injects 
 ```
 
 From here, that hash can be used directly for Pass-the-Hash, or to request a TGT and move on to whatever Wade Wilson has access to.
+
+### Authenticating with the .ccache file
+
+A `.ccache` file is most commonly a Kerberos credential cache file that stores active session tickets (like Ticket-Granting Tickets and service tickets) so you can authenticate to services without re-entering credentials.
+
+Notice that Certipy also wrote out one of these files, `wade.wilson.ccache`. This is a ticket-granting ticket (TGT) for Wade Wilson, obtained during the PKINIT exchange itself — meaning we don't actually need the NT hash to authenticate as him; the ticket alone is enough.
+
+To use it, point the `KRB5CCNAME` environment variable at the file and any Kerberos-aware tool will pick it up automatically:
+
+```bash
+export KRB5CCNAME=wade.wilson.ccache
+```
+
+From here, tools like `evil-winrm`, `impacket-psexec`, or `smbclient.py` that support Kerberos authentication (`-k`) will use the cached ticket instead of asking for a password or hash:
+
+```bash
+evil-winrm -i dc01.lab.local -r lab.local
+```
+
+This is often cleaner than extracting and reusing the NT hash, since the ticket is already valid and avoids an extra round-trip to request a TGT — and it leaves less of a footprint, since no hash-based authentication (like Pass-the-Hash, which triggers NTLM-specific logging) is involved.
