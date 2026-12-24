@@ -76,9 +76,3 @@ Note the **"Access is denied"** message in red. In this instance, the automatic 
 - LLMNR assumes every machine on the local network is trustworthy and has no way to authenticate who is responding.
 - A single typo, a misconfigured mapped drive, or a mistyped UNC path is enough to trigger the fallback from DNS to LLMNR.
 - Windows' automatic authentication behavior means credentials (or at least a crackable hash) can be sent without any visible prompt at all, depending on the scenario.
-
-## Mitigation
-
-- **Disable LLMNR** via Group Policy: `Computer Configuration → Administrative Templates → Network → DNS Client → Turn OFF Multicast Name Resolution`, set to **Enabled** (which disables LLMNR, despite the naming).
-- **Disable NBT-NS** as well, since it's abused the same way as a secondary fallback.
-- Monitor for unexpected traffic to `224.0.0.252` (LLMNR's multicast address) on the network, since legitimate traffic to it should be rare once LLMNR is disabled.
