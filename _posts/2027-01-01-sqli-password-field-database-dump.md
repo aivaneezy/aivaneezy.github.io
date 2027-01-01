@@ -3,7 +3,7 @@ title: "How I Found a SQL Injection in a Password Field That Let Me Dump an Enti
 date: 2027-01-01
 categories: [Bug Bounty, Web]
 tags: [sql-injection, boolean-oracle, stacked-queries, plaintext-passwords]
-description: A password field that wasn't escaped like every other input, leading to stacked SQL queries, a boolean oracle through the app's own error messages, and a way to exfiltrate arbitrary database values through a completely unrelated "my account" endpoint.
+description: A password field that wasn't escaped like every other input, leading to stacked SQL queries, a true/false signal leaked through the app's own error messages, and a way to exfiltrate arbitrary database values through a completely unrelated "my account" endpoint.
 ---
 
 I was testing `redacted.com` in my spare time, a site that lets athletes register for marathon events. It has two separate registration flows: one for normal athletes, and a second one for team captains ("caposquadra" in Italian).
