@@ -18,6 +18,10 @@ account and attempt to crack it offline.
    to properly generate the encrypted timestamp that modern Kerberos pre-authentication
    requires.
 2. A system administrator under pressure disables it as a quick fix.
+3. An admin disables it temporarily to troubleshoot a Kerberos authentication error, then
+   forgets to turn it back on.
+4. The account was cloned from an existing template account that already had the flag
+   set, so the setting gets copied forward without anyone intending it
 
 ## Setting Up a Vulnerable Account (Lab Example)
 
