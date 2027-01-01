@@ -1,5 +1,5 @@
 ---
-title: AS-REP Roasting, Abusing Accounts Without Kerberos Pre-Authentication
+title: AS-REP Roasting Attack, Abusing Accounts Without Kerberos Pre-Authentication
 date: 2027-01-02 00:00:00 +0100
 categories: [Tutorials, Active Directory]
 tags: [active-directory, kerberos, as-rep-roasting, impacket]
@@ -78,12 +78,3 @@ hashcat -m 18200 hashes.txt rockyou.txt
 If `jack.russel`'s password is weak, it cracks offline with no further interaction with
 the domain controller needed.
 
-## Mitigations
-
-- Audit the domain for accounts with `Do not require Kerberos preauthentication` set
-  (the `DONT_REQ_PREAUTH` bit on `userAccountControl`), PowerView, BloodHound, and a plain
-  LDAP search can all surface this.
-- Don't disable pre-authentication unless there's a genuine legacy compatibility reason,
-  and treat it as a temporary exception, not a permanent fix.
-- Any account that must keep it disabled should have a long, random password so the
-  AS-REP hash resists offline cracking even if it's captured.
